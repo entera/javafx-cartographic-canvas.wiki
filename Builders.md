@@ -1,0 +1,40 @@
+~~~kotlin
+import com.vividsolutions.jts.geom.Geometry
+import com.vividsolutions.jts.io.WKTReader
+import org.geotools.data.collection.CollectionFeatureSource
+import org.geotools.data.simple.SimpleFeatureCollection
+import org.geotools.data.simple.SimpleFeatureSource
+import org.geotools.feature.DefaultFeatureCollection
+import org.geotools.feature.simple.SimpleFeatureBuilder
+import org.geotools.feature.simple.SimpleFeatureTypeBuilder
+import org.geotools.geometry.jts.WKTReader2
+import org.opengis.feature.simple.SimpleFeature
+import org.opengis.feature.simple.SimpleFeatureType
+
+fun featureSource(collection: SimpleFeatureCollection): SimpleFeatureSource =
+    CollectionFeatureSource(collection)
+
+fun featureType(name: String,
+                builder: SimpleFeatureTypeBuilder.() -> Unit): SimpleFeatureType =
+    SimpleFeatureTypeBuilder().also {
+        it.name = name
+        it.builder()
+    }.buildFeatureType()
+
+fun featureCollection(schema: SimpleFeatureType,
+                      id: String? = null,
+                      builder: DefaultFeatureCollection.() -> Unit): SimpleFeatureCollection =
+    DefaultFeatureCollection(id, schema).also {
+        it.builder()
+    }
+
+fun feature(schema: SimpleFeatureType,
+            id: String? = null,
+            builder: SimpleFeatureBuilder.() -> Unit): SimpleFeature =
+    SimpleFeatureBuilder(schema).also {
+        it.builder()
+    }.buildFeature(id)
+
+fun geometry(text: String,
+             reader: WKTReader = WKTReader2()): Geometry = reader.read(text)!!
+~~~
