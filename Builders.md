@@ -1,5 +1,12 @@
 The [builder pattern][type-safe-builders] makes heavy use of [extension functions][extension-functions] and [lambdas with receiver][lambdas-with-receiver].
 
+
+- `featureSource()` returns `SimpleFeatureCollection` uses `CollectionFeatureSource`
+- `featureType()` returns `SimpleFeatureType` uses `SimpleFeatureTypeBuilder`
+- `featureCollection()` returns `SimpleFeatureCollection` uses `DefaultFeatureCollection`
+- `feature()` returns `SimpleFeature` uses `SimpleFeatureBuilder`
+- `geometry()` returns `Geometry` uses `WKTReader2`
+
 [type-safe-builders]: https://kotlinlang.org/docs/reference/type-safe-builders.html
 [extension-functions]: https://kotlinlang.org/docs/reference/extensions.html#extension-functions
 [lambdas-with-receiver]: https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver
