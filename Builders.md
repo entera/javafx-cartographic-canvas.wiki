@@ -1,7 +1,6 @@
 The [builder pattern][type-safe-builders] makes heavy use of [extension functions][extension-functions] and [lambdas with receiver][lambdas-with-receiver].
 
-
-- `featureSource()` returns `SimpleFeatureCollection` uses `CollectionFeatureSource`
+- `featureSource()` returns `SimpleFeatureSource` uses `CollectionFeatureSource`
 - `featureType()` returns `SimpleFeatureType` uses `SimpleFeatureTypeBuilder`
 - `featureCollection()` returns `SimpleFeatureCollection` uses `DefaultFeatureCollection`
 - `feature()` returns `SimpleFeature` uses `SimpleFeatureBuilder`
@@ -11,7 +10,7 @@ The [builder pattern][type-safe-builders] makes heavy use of [extension function
 [extension-functions]: https://kotlinlang.org/docs/reference/extensions.html#extension-functions
 [lambdas-with-receiver]: https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver
 
-~~~kotlin
+~~~ kotlin
 import com.vividsolutions.jts.geom.Geometry
 import com.vividsolutions.jts.io.WKTReader
 import org.geotools.data.collection.CollectionFeatureSource
